@@ -24,9 +24,9 @@ Trong tiếng Đức, *Zettelkasten* nghĩa là "hộp phiếu". Phương pháp 
 
 Phương pháp được nhiều người biết đến rộng rãi hơn nhờ cuốn *How to Take Smart Notes* của Sönke Ahrens, và nhờ sự phổ biến của các ứng dụng ghi chú hỗ trợ liên kết hai chiều.
 
-<KeyPoint>
+```keypoint
 Zettelkasten không phải là cách lưu trữ thông tin, mà là cách **phát triển suy nghĩ**. Mỗi ghi chú là một viên gạch nhỏ; các liên kết giữa chúng mới tạo nên công trình.
-</KeyPoint>
+```
 
 ## Bốn nguyên tắc cốt lõi
 
@@ -50,43 +50,42 @@ Chính những liên kết này khiến hệ thống ngày càng giá trị. M�
 
 Luhmann đánh số phiếu theo kiểu phân nhánh: phiếu tiếp nối ý của phiếu `1` là `1a`, rồi `1a1`, cứ thế phát triển như cành cây. Trong ứng dụng kỹ thuật số, cách phổ biến là dùng tên file duy nhất hoặc mã theo thời gian như `202610271530`. Quan trọng là địa chỉ không đổi, để liên kết không bao giờ gãy.
 
-<Diagram
-  label="Sơ đồ mạng lưới ghi chú: ghi chú chỉ mục 'Thói quen' ở giữa nối tới các ghi chú: 1 Thói quen nhỏ, 1a Ma sát nhỏ, 1a1 Phần thưởng tức thì, 2 Môi trường thắng ý chí, 2a Dư âm chú ý, 3 Nhật ký thói quen. Các ghi chú cũng nối trực tiếp với nhau theo chuỗi 1, 1a, 1a1 và 2, 3, 2a."
-  caption="Mỗi ghi chú một ý, có mã riêng và liên kết tới ghi chú khác; ghi chú chỉ mục ở giữa là cửa vào một chủ đề."
-  maxWidth={520}
->
-  <svg viewBox="0 0 460 320">
-    <path class="dg-line" d="M140 43 H320" />
-    <path class="dg-line" d="M140 277 H320" />
-    <path class="dg-line" d="M75 76 V127 M75 193 V244 M385 76 V127 M385 193 V244" />
-    <path class="dg-line-accent dg-line-dash" d="M230 160 L75 43 M230 160 L385 43 M230 160 L75 277 M230 160 L385 277 M165 160 H140 M295 160 H320" />
-    <rect class="dg-box" x="10" y="10" width="130" height="66" rx="12" />
-    <text class="dg-muted dg-small dg-mono" x="24" y="30">1</text>
-    <text class="dg-text" x="24" y="56">Thói quen nhỏ</text>
-    <rect class="dg-box" x="320" y="10" width="130" height="66" rx="12" />
-    <text class="dg-muted dg-small dg-mono" x="334" y="30">2</text>
-    <text class="dg-text" x="334" y="50">Môi trường</text>
-    <text class="dg-text" x="334" y="69">thắng ý chí</text>
-    <rect class="dg-box" x="10" y="127" width="130" height="66" rx="12" />
-    <text class="dg-muted dg-small dg-mono" x="24" y="147">1a</text>
-    <text class="dg-text" x="24" y="173">Ma sát nhỏ</text>
-    <rect class="dg-accent" x="165" y="127" width="130" height="66" rx="12" />
-    <text class="dg-text-accent dg-small dg-mono dg-strong" x="179" y="147">CHỈ MỤC</text>
-    <text class="dg-text dg-strong dg-text-accent" x="179" y="174">Thói quen</text>
-    <rect class="dg-box" x="320" y="127" width="130" height="66" rx="12" />
-    <text class="dg-muted dg-small dg-mono" x="334" y="147">3</text>
-    <text class="dg-text" x="334" y="167">Nhật ký</text>
-    <text class="dg-text" x="334" y="186">thói quen</text>
-    <rect class="dg-box" x="10" y="244" width="130" height="66" rx="12" />
-    <text class="dg-muted dg-small dg-mono" x="24" y="264">1a1</text>
-    <text class="dg-text" x="24" y="284">Phần thưởng</text>
-    <text class="dg-text" x="24" y="303">tức thì</text>
-    <rect class="dg-box" x="320" y="244" width="130" height="66" rx="12" />
-    <text class="dg-muted dg-small dg-mono" x="334" y="264">2a</text>
-    <text class="dg-text" x="334" y="284">Dư âm</text>
-    <text class="dg-text" x="334" y="303">chú ý</text>
-  </svg>
-</Diagram>
+<figure class="dg">
+<div class="dg-canvas" role="img" aria-label="Sơ đồ mạng lưới ghi chú: ghi chú chỉ mục 'Thói quen' ở giữa nối tới các ghi chú: 1 Thói quen nhỏ, 1a Ma sát nhỏ, 1a1 Phần thưởng tức thì, 2 Môi trường thắng ý chí, 2a Dư âm chú ý, 3 Nhật ký thói quen. Các ghi chú cũng nối trực tiếp với nhau theo chuỗi 1, 1a, 1a1 và 2, 3, 2a." data-tts-skip data-pagefind-ignore style="--dg-max: 520px">
+<svg viewBox="0 0 460 320">
+<path class="dg-line" d="M140 43 H320"></path>
+<path class="dg-line" d="M140 277 H320"></path>
+<path class="dg-line" d="M75 76 V127 M75 193 V244 M385 76 V127 M385 193 V244"></path>
+<path class="dg-line-accent dg-line-dash" d="M230 160 L75 43 M230 160 L385 43 M230 160 L75 277 M230 160 L385 277 M165 160 H140 M295 160 H320"></path>
+<rect class="dg-box" x="10" y="10" width="130" height="66" rx="12"></rect>
+<text class="dg-muted dg-small dg-mono" x="24" y="30">1</text>
+<text class="dg-text" x="24" y="56">Thói quen nhỏ</text>
+<rect class="dg-box" x="320" y="10" width="130" height="66" rx="12"></rect>
+<text class="dg-muted dg-small dg-mono" x="334" y="30">2</text>
+<text class="dg-text" x="334" y="50">Môi trường</text>
+<text class="dg-text" x="334" y="69">thắng ý chí</text>
+<rect class="dg-box" x="10" y="127" width="130" height="66" rx="12"></rect>
+<text class="dg-muted dg-small dg-mono" x="24" y="147">1a</text>
+<text class="dg-text" x="24" y="173">Ma sát nhỏ</text>
+<rect class="dg-accent" x="165" y="127" width="130" height="66" rx="12"></rect>
+<text class="dg-text-accent dg-small dg-mono dg-strong" x="179" y="147">CHỈ MỤC</text>
+<text class="dg-text dg-strong dg-text-accent" x="179" y="174">Thói quen</text>
+<rect class="dg-box" x="320" y="127" width="130" height="66" rx="12"></rect>
+<text class="dg-muted dg-small dg-mono" x="334" y="147">3</text>
+<text class="dg-text" x="334" y="167">Nhật ký</text>
+<text class="dg-text" x="334" y="186">thói quen</text>
+<rect class="dg-box" x="10" y="244" width="130" height="66" rx="12"></rect>
+<text class="dg-muted dg-small dg-mono" x="24" y="264">1a1</text>
+<text class="dg-text" x="24" y="284">Phần thưởng</text>
+<text class="dg-text" x="24" y="303">tức thì</text>
+<rect class="dg-box" x="320" y="244" width="130" height="66" rx="12"></rect>
+<text class="dg-muted dg-small dg-mono" x="334" y="264">2a</text>
+<text class="dg-text" x="334" y="284">Dư âm</text>
+<text class="dg-text" x="334" y="303">chú ý</text>
+</svg>
+</div>
+<figcaption>Mỗi ghi chú một ý, có mã riêng và liên kết tới ghi chú khác; ghi chú chỉ mục ở giữa là cửa vào một chủ đề.</figcaption>
+</figure>
 
 ## Ba loại ghi chú
 
@@ -121,15 +120,22 @@ Nguồn: ghi chú đọc sách về thói quen, chương 12.
 
 ## Quy trình hằng ngày
 
-<Steps>
+```steps
+# Thu thập
+Ghi chú thoáng qua vào một chỗ duy nhất, bất cứ khi nào có ý.
 
-1. **Thu thập.** Ghi chú thoáng qua vào một chỗ duy nhất, bất cứ khi nào có ý.
-2. **Đọc có ghi chú.** Khi đọc thứ gì đáng giá, viết ghi chú nguồn ngắn bằng lời của bạn.
-3. **Xử lý.** Mỗi ngày hoặc vài ngày một lần, xem lại ghi chú thoáng qua và ghi chú nguồn. Ý nào đáng giữ thì viết thành ghi chú lâu dài.
-4. **Liên kết.** Với mỗi ghi chú lâu dài mới, tìm ít nhất một hai ghi chú liên quan và nối chúng lại.
-5. **Viết từ ghi chú.** Khi cần viết bài, thuyết trình hay ra quyết định, bắt đầu từ mạng ghi chú thay vì trang giấy trắng.
+# Đọc có ghi chú
+Khi đọc thứ gì đáng giá, viết ghi chú nguồn ngắn bằng lời của bạn.
 
-</Steps>
+# Xử lý
+Mỗi ngày hoặc vài ngày một lần, xem lại ghi chú thoáng qua và ghi chú nguồn. Ý nào đáng giữ thì viết thành ghi chú lâu dài.
+
+# Liên kết
+Với mỗi ghi chú lâu dài mới, tìm ít nhất một hai ghi chú liên quan và nối chúng lại.
+
+# Viết từ ghi chú
+Khi cần viết bài, thuyết trình hay ra quyết định, bắt đầu từ mạng ghi chú thay vì trang giấy trắng.
+```
 
 Bước cuối cùng là phần thưởng lớn nhất. Viết từ ghi chú giống như lắp ráp từ những mảnh đã được chuẩn bị kỹ, thay vì nặn từng câu từ con số không.
 
@@ -141,9 +147,10 @@ Luhmann chỉ dùng giấy và hộp gỗ, nên bạn không cần công cụ đ
 - **Ứng dụng ghi chú có liên kết hai chiều** như Obsidian hay Logseq: tìm kiếm nhanh, xem được ghi chú nào đang trỏ tới ghi chú hiện tại.
 - **Một thư mục file Markdown** đồng bộ qua Git hoặc dịch vụ lưu trữ đám mây: đơn giản, bền, không phụ thuộc phần mềm nào.
 
-<Callout type="tip" title="Ưu tiên định dạng văn bản thuần">
+```tip
+# Ưu tiên định dạng văn bản thuần
 Ghi chú là tài sản bạn muốn giữ hàng chục năm. File văn bản thuần như Markdown sẽ còn mở được rất lâu sau khi các ứng dụng hiện nay thay đổi hoặc biến mất.
-</Callout>
+```
 
 ## Những sai lầm thường gặp
 
