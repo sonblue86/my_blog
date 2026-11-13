@@ -39,9 +39,10 @@ Vì sao bạn nên quan tâm đến token?
 - **Giới hạn độ dài:** cả câu hỏi lẫn câu trả lời đều bị giới hạn bởi số token, không phải số chữ.
 - **"Điểm mù" kỳ lạ:** mô hình thấy token chứ không thấy từng ký tự, nên đếm chữ cái hay đảo ngược một chuỗi có thể khó với nó hơn bạn tưởng.
 
-<Callout type="tip" title="Quy đổi nhanh">
-Không có công thức chung cho mọi mô hình, nhưng hãy nhớ một ý: văn bản càng dài thì token càng nhiều, và tiếng Việt thường "đắt" hơn tiếng Anh một chút. Nhiều nhà cung cấp có công cụ đếm token miễn phí để bạn thử.
-</Callout>
+```tip
+# Quy đổi nhanh
+Không có công thức chung cho mọi mô hình, nhưng hãy nhớ một ý: văn bản càng dài thì token càng nhiều, và tiếng Việt thường “đắt” hơn tiếng Anh một chút. Nhiều nhà cung cấp có công cụ đếm token miễn phí để bạn thử.
+```
 
 ## Dự đoán từ tiếp theo: trái tim của mọi câu trả lời
 
@@ -54,37 +55,36 @@ Không có công thức chung cho mọi mô hình, nhưng hãy nhớ một ý: v
 
 Vòng lặp chạy cho đến khi mô hình chọn một token đặc biệt mang nghĩa "hết", hoặc chạm giới hạn độ dài. Mỗi chữ bạn thấy hiện ra dần trên màn hình chính là một vòng lặp như vậy.
 
-<Diagram
-  label="Minh hoạ: với đầu vào 'Hôm nay trời rất', mô hình tính xác suất cho token tiếp theo: đẹp 42%, nắng 27%, nóng 14%, lạnh 9%, khác 8%."
-  caption="Minh hoạ (số liệu giả định): mô hình gán xác suất cho từng ứng viên rồi chọn một token để viết tiếp."
-  maxWidth={520}
->
-  <svg viewBox="0 0 480 362">
-    <rect class="dg-box" x="2" y="2" width="476" height="58" rx="14" />
-    <text class="dg-text dg-lg" x="24" y="39">Hôm nay trời rất <tspan class="dg-text-accent dg-strong">…</tspan></text>
-    <path class="dg-line" d="M240 60 V86" />
-    <polygon class="dg-fill-line" points="233,84 240,96 247,84" />
-    <rect class="dg-accent" x="150" y="98" width="180" height="48" rx="24" />
-    <text class="dg-text dg-strong dg-text-accent" x="240" y="128" text-anchor="middle">Mô hình</text>
-    <path class="dg-line" d="M240 146 V160" />
-    <polygon class="dg-fill-line" points="233,158 240,170 247,158" />
-    <text class="dg-text" x="84" y="199" text-anchor="end">đẹp</text>
-    <rect class="dg-fill-accent" x="96" y="181" width="280" height="24" rx="6" />
-    <text class="dg-muted dg-strong" x="386" y="199">42%</text>
-    <text class="dg-text" x="84" y="237" text-anchor="end">nắng</text>
-    <rect class="dg-accent" x="96" y="219" width="180" height="24" rx="6" />
-    <text class="dg-muted" x="286" y="237">27%</text>
-    <text class="dg-text" x="84" y="275" text-anchor="end">nóng</text>
-    <rect class="dg-accent" x="96" y="257" width="93" height="24" rx="6" />
-    <text class="dg-muted" x="199" y="275">14%</text>
-    <text class="dg-text" x="84" y="313" text-anchor="end">lạnh</text>
-    <rect class="dg-accent" x="96" y="295" width="60" height="24" rx="6" />
-    <text class="dg-muted" x="166" y="313">9%</text>
-    <text class="dg-text" x="84" y="351" text-anchor="end">khác</text>
-    <rect class="dg-soft" x="96" y="333" width="53" height="24" rx="6" />
-    <text class="dg-muted" x="159" y="351">8%</text>
-  </svg>
-</Diagram>
+<figure class="dg">
+<div class="dg-canvas" role="img" aria-label="Minh hoạ: với đầu vào 'Hôm nay trời rất', mô hình tính xác suất cho token tiếp theo: đẹp 42%, nắng 27%, nóng 14%, lạnh 9%, khác 8%." data-tts-skip data-pagefind-ignore style="--dg-max: 520px">
+<svg viewBox="0 0 480 362">
+<rect class="dg-box" x="2" y="2" width="476" height="58" rx="14"></rect>
+<text class="dg-text dg-lg" x="24" y="39">Hôm nay trời rất <tspan class="dg-text-accent dg-strong">…</tspan></text>
+<path class="dg-line" d="M240 60 V86"></path>
+<polygon class="dg-fill-line" points="233,84 240,96 247,84"></polygon>
+<rect class="dg-accent" x="150" y="98" width="180" height="48" rx="24"></rect>
+<text class="dg-text dg-strong dg-text-accent" x="240" y="128" text-anchor="middle">Mô hình</text>
+<path class="dg-line" d="M240 146 V160"></path>
+<polygon class="dg-fill-line" points="233,158 240,170 247,158"></polygon>
+<text class="dg-text" x="84" y="199" text-anchor="end">đẹp</text>
+<rect class="dg-fill-accent" x="96" y="181" width="280" height="24" rx="6"></rect>
+<text class="dg-muted dg-strong" x="386" y="199">42%</text>
+<text class="dg-text" x="84" y="237" text-anchor="end">nắng</text>
+<rect class="dg-accent" x="96" y="219" width="180" height="24" rx="6"></rect>
+<text class="dg-muted" x="286" y="237">27%</text>
+<text class="dg-text" x="84" y="275" text-anchor="end">nóng</text>
+<rect class="dg-accent" x="96" y="257" width="93" height="24" rx="6"></rect>
+<text class="dg-muted" x="199" y="275">14%</text>
+<text class="dg-text" x="84" y="313" text-anchor="end">lạnh</text>
+<rect class="dg-accent" x="96" y="295" width="60" height="24" rx="6"></rect>
+<text class="dg-muted" x="166" y="313">9%</text>
+<text class="dg-text" x="84" y="351" text-anchor="end">khác</text>
+<rect class="dg-soft" x="96" y="333" width="53" height="24" rx="6"></rect>
+<text class="dg-muted" x="159" y="351">8%</text>
+</svg>
+</div>
+<figcaption>Minh hoạ (số liệu giả định): mô hình gán xác suất cho từng ứng viên rồi chọn một token để viết tiếp.</figcaption>
+</figure>
 
 ### Nhiệt độ: liều lượng của sự bất ngờ
 
@@ -95,9 +95,9 @@ Vòng lặp chạy cho đến khi mô hình chọn một token đặc biệt man
 
 Vì thế hỏi cùng một câu hai lần có thể nhận hai câu trả lời khác nhau: mỗi lần lấy mẫu cho ra một con đường khác.
 
-<KeyPoint>
-LLM không tra cứu một kho sự thật rồi đọc lại cho bạn. Nó tạo ra văn bản *nghe hợp lý nhất* dựa trên những gì đã học — và "hợp lý" không phải lúc nào cũng là "đúng".
-</KeyPoint>
+```keypoint
+LLM không tra cứu một kho sự thật rồi đọc lại cho bạn. Nó tạo ra văn bản *nghe hợp lý nhất* dựa trên những gì đã học — và “hợp lý” không phải lúc nào cũng là “đúng”.
+```
 
 ## Cửa sổ ngữ cảnh: trí nhớ làm việc có giới hạn
 
@@ -124,9 +124,10 @@ Nhớ lại cơ chế dự đoán, bạn sẽ thấy ảo giác gần như tất
 - Yêu cầu nguồn tham khảo, đường dẫn hoặc trích dẫn nguyên văn.
 - Câu hỏi chứa sẵn một tiền đề sai, kiểu "Vì sao X lại làm Y?" trong khi X chưa từng làm Y.
 
-<Callout type="warning" title="Nguyên tắc an toàn">
+```warning
+# Nguyên tắc an toàn
 Với thông tin có hậu quả thật — sức khoẻ, pháp lý, tài chính, số liệu đưa vào báo cáo — hãy coi câu trả lời của AI là **bản nháp cần kiểm chứng**, không phải nguồn cuối cùng.
-</Callout>
+```
 
 ### Giảm ảo giác bằng cách nào?
 
