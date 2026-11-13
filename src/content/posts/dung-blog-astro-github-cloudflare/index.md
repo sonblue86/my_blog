@@ -35,27 +35,21 @@ Khoản bạn có thể phải trả duy nhất là tên miền riêng. Nếu ch
 
 Một trang tĩnh là tập hợp các file HTML, CSS, ảnh đã được tạo sẵn từ trước. Khi người đọc mở bài, máy chủ chỉ việc gửi file có sẵn — không truy vấn cơ sở dữ liệu, không chạy mã phía máy chủ.
 
-<ProsCons
-  pros={[
-    'Rất nhanh: file được phục vụ từ máy chủ gần người đọc nhất.',
-    'Gần như không tốn tiền vận hành với lượng truy cập của blog cá nhân.',
-    'Ít bề mặt tấn công: không có trang quản trị hay cơ sở dữ liệu nội dung để bị dò mật khẩu.',
-    'Bài viết là file văn bản — dễ sao lưu, dễ chuyển nhà, có lịch sử qua Git.',
-  ]}
-  cons={[
-    'Cần làm quen với Git và dòng lệnh ở mức cơ bản.',
-    'Mỗi thay đổi phải build lại, thường mất từ vài chục giây đến vài phút.',
-    'Tính năng động (bình luận, lượt xem) phải ghép thêm dịch vụ bên ngoài.',
-  ]}
-/>
+```proscons
++ Rất nhanh: file được phục vụ từ máy chủ gần người đọc nhất.
++ Gần như không tốn tiền vận hành với lượng truy cập của blog cá nhân.
++ Ít bề mặt tấn công: không có trang quản trị hay cơ sở dữ liệu nội dung để bị dò mật khẩu.
++ Bài viết là file văn bản — dễ sao lưu, dễ chuyển nhà, có lịch sử qua Git.
+- Cần làm quen với Git và dòng lệnh ở mức cơ bản.
+- Mỗi thay đổi phải build lại, thường mất từ vài chục giây đến vài phút.
+- Tính năng động (bình luận, lượt xem) phải ghép thêm dịch vụ bên ngoài.
+```
 
 Astro đặc biệt hợp với blog vì mặc định không gửi JavaScript xuống trình duyệt. Những tương tác nhỏ như thanh tiến độ đọc, mục lục, lưu bài hay chế độ tối ở blog này đều viết bằng TypeScript thuần, không cần framework giao diện nào.
 
 ## Dựng lại từng bước
 
 Phần dưới giả định bạn đã cài **Node.js** (bản LTS mới) và **Git**, và có tài khoản GitHub, Cloudflare.
-
-<Steps>
 
 1. **Lấy mã nguồn và chạy thử.** Clone repo về máy, cài thư viện rồi bật máy chủ phát triển:
 
@@ -66,7 +60,7 @@ Phần dưới giả định bạn đã cài **Node.js** (bản LTS mới) và *
    npm run dev
    ```
 
-   Mở `http://localhost:4321` để xem. Muốn dừng, nhấn <Kbd keys="Ctrl+C" /> trong terminal.
+   Mở `http://localhost:4321` để xem. Muốn dừng, nhấn <kbd>Ctrl</kbd> + <kbd>C</kbd> trong terminal.
 
 2. **Đặt tên cho blog.** Mở `src/config.ts`, sửa tên, khẩu hiệu, mô tả, địa chỉ trang và các liên kết mạng xã hội. Mọi chỗ trong giao diện đều đọc từ file này.
 
@@ -78,11 +72,10 @@ Phần dưới giả định bạn đã cài **Node.js** (bản LTS mới) và *
 
 6. **Đổi địa chỉ trang.** Cập nhật `SITE.url` trong `src/config.ts` thành tên miền thật (hoặc địa chỉ Cloudflare cấp) để RSS, sitemap và ảnh chia sẻ có đường dẫn đúng.
 
-</Steps>
-
-<Callout type="info" title="Hướng dẫn chi tiết">
+```note
+# Hướng dẫn chi tiết
 Repo kèm sẵn tài liệu tiếng Việt cho từng phần: cấu hình Cloudflare, tạo cơ sở dữ liệu D1, bật bình luận và CMS. Bài này chỉ đi qua bức tranh tổng thể.
-</Callout>
+```
 
 ## Phần động: Worker nhỏ và D1
 
@@ -101,7 +94,7 @@ Theo chính sách hiện tại của Cloudflare, yêu cầu tới file tĩnh kh�
 
 ## Tìm kiếm, bình luận và soạn bài trên web
 
-**Tìm kiếm** dùng Pagefind: sau khi Astro build xong, Pagefind quét các trang HTML và tạo chỉ mục chia nhỏ. Khi bạn nhấn <Kbd keys="mod+K" /> và gõ từ khoá, trình duyệt chỉ tải những mảnh chỉ mục cần thiết. Không có máy chủ tìm kiếm nào phải duy trì.
+**Tìm kiếm** dùng Pagefind: sau khi Astro build xong, Pagefind quét các trang HTML và tạo chỉ mục chia nhỏ. Khi bạn nhấn <kbd>Ctrl/⌘</kbd> + <kbd>K</kbd> và gõ từ khoá, trình duyệt chỉ tải những mảnh chỉ mục cần thiết. Không có máy chủ tìm kiếm nào phải duy trì.
 
 **Bình luận** dùng Giscus, lưu mỗi luồng thảo luận thành một Discussion trên GitHub. Bạn bật Discussions cho repo, lấy mã cấu hình tại trang của Giscus rồi điền vào mục `GISCUS` trong `src/config.ts`. Để trống thì phần bình luận tự ẩn.
 
