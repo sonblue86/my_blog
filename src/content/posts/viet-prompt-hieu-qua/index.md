@@ -113,16 +113,16 @@ Một prompt yêu cầu "phân tích thị trường, đề xuất chiến lư�
 Với bài toán cần lập luận — tính toán, so sánh phương án, gỡ lỗi — hãy đề nghị mô hình trình bày cách nghĩ trước khi kết luận, hoặc lập dàn ý trước khi viết. Vì mô hình viết từng token nối tiếp, phần lập luận viết ra trước sẽ trở thành bối cảnh cho phần kết luận phía sau.
 
 ```steps
-# Lập dàn ý.
+# Lập dàn ý
 “Đề xuất dàn ý 5 mục cho bài viết này, mỗi mục một câu mô tả.”
 
-# Duyệt và sửa dàn ý.
+# Duyệt và sửa dàn ý
 Bạn gạch bỏ, thêm, đổi thứ tự — phần việc chỉ bạn làm được.
 
-# Viết từng phần.
+# Viết từng phần
 “Viết mục 2 theo dàn ý đã chốt, khoảng 250 chữ.”
 
-# Rà soát.
+# Rà soát
 “Đọc lại toàn bài, chỉ ra chỗ lặp ý hoặc thiếu ví dụ.”
 ```
 
