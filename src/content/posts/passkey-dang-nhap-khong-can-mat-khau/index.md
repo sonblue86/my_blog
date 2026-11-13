@@ -36,9 +36,9 @@ Từ phía người dùng, trải nghiệm rất đơn giản: bấm "Đăng nh�
 3. Thiết bị dùng khoá bí mật **ký** lên thử thách và gửi chữ ký về.
 4. Trang web dùng khoá công khai đã lưu để kiểm tra chữ ký. Khớp thì cho bạn vào.
 
-<KeyPoint>
+```keypoint
 Vân tay hay khuôn mặt của bạn **không bao giờ được gửi tới trang web**. Chúng chỉ dùng để mở khoá bí mật ngay trên thiết bị — giống như bạn mở khoá điện thoại hằng ngày.
-</KeyPoint>
+```
 
 ## Vì sao passkey an toàn hơn mật khẩu?
 
@@ -76,38 +76,37 @@ Bạn cũng có thể đăng nhập trên một máy tính lạ bằng passkey t
 
 Hầu hết dịch vụ hỗ trợ passkey đặt tuỳ chọn trong mục bảo mật tài khoản. Các bước thường giống nhau:
 
-<Steps>
+```steps
+# Đăng nhập như bình thường vào tài khoản bạn muốn bật passkey.
 
-1. **Đăng nhập như bình thường** vào tài khoản bạn muốn bật passkey.
-2. **Vào phần Bảo mật** (Security), tìm mục "Passkey" hoặc "Khoá truy cập".
-3. **Chọn tạo passkey** và xác nhận bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị.
-4. **Thử đăng xuất rồi đăng nhập lại** bằng passkey để chắc chắn mọi thứ hoạt động.
-5. **Kiểm tra cách khôi phục**: số điện thoại, email dự phòng hoặc mã khôi phục vẫn còn đúng.
+# Vào phần Bảo mật (Security), tìm mục “Passkey” hoặc “Khoá truy cập”.
 
-</Steps>
+# Chọn tạo passkey và xác nhận bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị.
+
+# Thử đăng xuất rồi đăng nhập lại bằng passkey để chắc chắn mọi thứ hoạt động.
+
+# Kiểm tra cách khôi phục: số điện thoại, email dự phòng hoặc mã khôi phục vẫn còn đúng.
+```
 
 Nên bắt đầu với những tài khoản quan trọng nhất: email chính (vì nó là chìa khoá để khôi phục mọi tài khoản khác), tài khoản hệ điều hành, và các dịch vụ lưu trữ tài liệu.
 
-<Callout type="warning" title="Đừng vội xoá mọi phương án dự phòng">
+```warning
+# Đừng vội xoá mọi phương án dự phòng
 Trước khi tắt mật khẩu hay xoá phương thức khôi phục, hãy chắc rằng bạn có passkey trên ít nhất hai thiết bị, hoặc passkey đồng bộ cùng một cách khôi phục tài khoản đáng tin cậy. Mất quyền truy cập email chính là kịch bản rất khó cứu.
-</Callout>
+```
 
 ## Những điểm còn chưa hoàn hảo
 
 Passkey là bước tiến lớn, nhưng chưa phải phép màu:
 
-<ProsCons
-  pros={[
-    'Chống lừa đảo tốt hơn hẳn mật khẩu và mã OTP.',
-    'Đăng nhập nhanh, không phải nhớ hay gõ gì.',
-    'Lộ dữ liệu phía trang web gần như không gây hại.',
-  ]}
-  cons={[
-    'Chuyển passkey giữa các hệ sinh thái khác nhau vẫn chưa thật liền mạch.',
-    'Nhiều trang vẫn giữ mật khẩu làm phương án dự phòng — an toàn chỉ bằng mắt xích yếu nhất.',
-    'Thiết bị dùng chung trong gia đình cần cân nhắc ai có thể mở khoá passkey nào.',
-  ]}
-/>
+```proscons
++ Chống lừa đảo tốt hơn hẳn mật khẩu và mã OTP.
++ Đăng nhập nhanh, không phải nhớ hay gõ gì.
++ Lộ dữ liệu phía trang web gần như không gây hại.
+- Chuyển passkey giữa các hệ sinh thái khác nhau vẫn chưa thật liền mạch.
+- Nhiều trang vẫn giữ mật khẩu làm phương án dự phòng — an toàn chỉ bằng mắt xích yếu nhất.
+- Thiết bị dùng chung trong gia đình cần cân nhắc ai có thể mở khoá passkey nào.
+```
 
 Điểm thứ hai đáng chú ý: nếu trang web vẫn cho đăng nhập bằng mật khẩu cũ, kẻ gian vẫn có thể thử đường đó. Khi dịch vụ cho phép, hãy cân nhắc tắt đăng nhập bằng mật khẩu sau khi đã thiết lập passkey và phương án khôi phục cẩn thận.
 
