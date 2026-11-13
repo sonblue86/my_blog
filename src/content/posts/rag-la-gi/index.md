@@ -15,8 +15,6 @@ takeaways:
   - 'Hãy đánh giá bằng một bộ câu hỏi mẫu có đáp án, kiểm tra riêng bước tìm và bước trả lời.'
 ---
 
-import ragPipeline from './rag-pipeline.svg';
-
 Hãy tưởng tượng bạn muốn có một trợ lý trả lời câu hỏi về chính sách nội bộ công ty, tài liệu hướng dẫn sản phẩm hoặc kho ghi chú cá nhân. Hỏi thẳng một mô hình ngôn ngữ thì không được: nó chưa từng đọc những tài liệu đó, và như [bài đầu tiên của series](/bai-viet/llm-hoat-dong-the-nao/) đã nói, khi thiếu thông tin nó có thể tự tin bịa ra câu trả lời "nghe hợp lý".
 
 Dán toàn bộ tài liệu vào prompt cũng có giới hạn. Kho tài liệu thường lớn hơn cửa sổ ngữ cảnh, mỗi câu hỏi lại tốn rất nhiều token, và chi tiết quan trọng dễ bị chìm giữa văn bản dài. **RAG** ra đời để giải quyết đúng bài toán này.
@@ -27,11 +25,9 @@ RAG là viết tắt của *Retrieval-Augmented Generation* — tạm dịch là
 
 Giống như một kỳ thi được mang tài liệu vào phòng: điểm cao hay thấp không chỉ phụ thuộc bạn viết giỏi, mà còn ở việc bạn có lật đúng trang hay không. Trong RAG, "lật đúng trang" là việc của hệ thống tìm kiếm; "viết bài" là việc của mô hình ngôn ngữ.
 
-<Figure
-  src={ragPipeline}
-  alt="Sơ đồ quy trình RAG gồm hai cột. Cột chuẩn bị (làm một lần): Tài liệu, chia đoạn, tạo embedding, lưu vào kho vector. Cột mỗi khi có câu hỏi: câu hỏi, tìm đoạn liên quan trong kho vector, ghép prompt gồm câu hỏi và các đoạn tìm được, LLM trả lời kèm trích dẫn nguồn."
-  caption="Hai giai đoạn của RAG: chuẩn bị kho tài liệu một lần, sau đó mỗi câu hỏi đều đi qua bước tìm kiếm trước khi tới mô hình. Bấm vào ảnh để phóng to."
-/>
+![Sơ đồ quy trình RAG gồm hai cột. Cột chuẩn bị (làm một lần): Tài liệu, chia đoạn, tạo embedding, lưu vào kho vector. Cột mỗi khi có câu hỏi: câu hỏi, tìm đoạn liên quan trong kho vector, ghép prompt gồm câu hỏi và các đoạn tìm được, LLM trả lời kèm trích dẫn nguồn.](./rag-pipeline.svg)
+
+*Hai giai đoạn của RAG: chuẩn bị kho tài liệu một lần, sau đó mỗi câu hỏi đều đi qua bước tìm kiếm trước khi tới mô hình. Bấm vào ảnh để phóng to.*
 
 Quy trình gồm hai giai đoạn. Giai đoạn chuẩn bị chạy một lần (và chạy lại khi tài liệu thay đổi). Giai đoạn trả lời chạy mỗi khi người dùng đặt câu hỏi. Chúng ta đi qua từng bước.
 
@@ -46,9 +42,10 @@ Chia đoạn nghe đơn giản nhưng ảnh hưởng lớn tới chất lượng
 - **Nên cắt theo cấu trúc tự nhiên** — tiêu đề, mục, đoạn văn — thay vì cắt cứng theo số ký tự.
 - **Cho các đoạn chồng lên nhau một chút** (overlap) để ý nằm ở ranh giới không bị cắt đôi.
 
-<Callout type="tip" title="Mẹo nhỏ đáng giá">
-Gắn kèm tiêu đề tài liệu và tiêu đề mục vào đầu mỗi đoạn trước khi lưu. Một đoạn bắt đầu bằng "Sổ tay nhân viên › Nghỉ phép ›" dễ được tìm thấy và dễ hiểu hơn nhiều so với một đoạn trơ trọi.
-</Callout>
+```tip
+# Mẹo nhỏ đáng giá
+Gắn kèm tiêu đề tài liệu và tiêu đề mục vào đầu mỗi đoạn trước khi lưu. Một đoạn bắt đầu bằng “Sổ tay nhân viên › Nghỉ phép ›” dễ được tìm thấy và dễ hiểu hơn nhiều so với một đoạn trơ trọi.
+```
 
 ## Bước 2: Embedding — biến chữ thành toạ độ
 
@@ -134,9 +131,10 @@ Một cách nhớ nhanh: **tinh chỉnh dạy mô hình *cách* làm, RAG cho m�
 
 ## Những lỗi thường gặp
 
-<Callout type="warning" title="Tìm sai thì trả lời sai">
-Phần lớn câu trả lời tệ trong hệ thống RAG đến từ bước tìm kiếm, không phải từ mô hình. Trước khi đổi sang mô hình "xịn hơn", hãy in ra các đoạn được tìm thấy và xem chúng có thực sự chứa câu trả lời không.
-</Callout>
+```warning
+# Tìm sai thì trả lời sai
+Phần lớn câu trả lời tệ trong hệ thống RAG đến từ bước tìm kiếm, không phải từ mô hình. Trước khi đổi sang mô hình “xịn hơn”, hãy in ra các đoạn được tìm thấy và xem chúng có thực sự chứa câu trả lời không.
+```
 
 - **Tài liệu cũ nằm lẫn tài liệu mới.** Hai phiên bản chính sách cùng tồn tại khiến mô hình trả lời mâu thuẫn. Hãy gắn ngày hiệu lực và loại bỏ bản cũ khi cập nhật.
 - **Câu hỏi mang tính tổng hợp.** "Tài liệu này có bao nhiêu điều khoản về bảo hành?" đòi hỏi đọc toàn bộ, trong khi RAG chỉ đưa vài đoạn. Loại câu hỏi này cần cách tiếp cận khác.
