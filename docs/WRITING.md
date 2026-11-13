@@ -27,7 +27,10 @@ Cách thuận tiện nhất để soạn và đăng bài, không cần mở mã 
 Điều nên biết:
 
 - Bài đang viết dở được giữ tự động trên trình duyệt (chỉ phần chữ). Ảnh chưa lưu lên blog sẽ mất nếu đóng trang.
-- Trang chỉ sửa bài `.md`. Bài `.mdx` (có component như `<Callout>`, `<Figure>`) vẫn sửa trong mã nguồn hoặc trên GitHub.
+- **Mọi bài nên là `.md`** (định dạng của chính trang này, dùng [khối nội dung](#khối-nội-dung-callout-các-bước-biểu-đồ)
+  thay cho component). Chỉ bài `.md` mới sửa, ẩn (về nháp) và xoá được ở đây. Bài `.mdx` chỉ **xem** được: trang chuyển sang
+  trình sửa của GitHub và không gỡ về nháp hay xoá được — để dành cho bài đặc biệt viết tay (xem
+  [`.md` hay `.mdx`?](#bắt-đầu-nhanh)).
 - Sau lần sửa đầu tiên, phần nội dung được trình soạn ghi lại theo chuẩn Markdown của nó (ví dụ đổi `*` thành `-`
   ở danh sách) — nội dung hiển thị không đổi.
 - Repo công khai nên **bản nháp cũng đọc được trên GitHub**, chỉ là không hiện trên blog.
@@ -79,26 +82,44 @@ Trong nội dung khối dùng được `**in đậm**`, `*nghiêng*`, `` `mã` `
 (không chạy HTML). Bộ dựng hình nằm ở `src/lib/blocks.ts`, kiểu dáng ở `src/styles/blocks.css`; thêm khối mới = thêm một mục
 vào `BLOCKS` và một biểu mẫu vào `src/lib/block-forms.ts`. Bài `.mdx` không dùng cú pháp này — ở đó đã có component `<Callout>`, `<Steps>`, `<ProsCons>`…
 
+Chuyển một bài `.mdx` sang `.md` (đổi đuôi file, bỏ dòng `import`, rồi thay từng component):
+
+| Trong `.mdx` | Trong `.md` |
+| --- | --- |
+| `<Callout type="info" title="X">…</Callout>` | khối `note` (`tip`/`warning`/`danger` giữ nguyên tên), dòng đầu `# X` |
+| `<KeyPoint>…</KeyPoint>` | khối `keypoint` |
+| `<Steps>` + danh sách `1. **Tên.** mô tả` | khối `steps`: `# Tên` rồi mô tả. Bước có khối code thì giữ danh sách đánh số thường |
+| `<ProsCons pros={[…]} cons={[…]} />` | khối `proscons` |
+| `<YouTube id="…" />` | khối `youtube` |
+| `<Figure src={anh} alt="…" caption="…" />` | `![…](./anh.png "chú thích")` — xem [Ảnh trong bài `.md`](#ảnh-trong-bài-md) |
+| `<Diagram label="…" caption="…">` | HTML `<figure class="dg">` — xem [Diagram](#diagram--sơ-đồ-svg-tự-đổi-màu-sángtối) |
+| `<Kbd keys="Ctrl+S" />` | `<kbd>Ctrl</kbd> + <kbd>S</kbd>` |
+
+Dấu nháy trong khối nội dung không được tự uốn cong như ở đoạn văn thường — gõ thẳng `“…”` nếu muốn nháy cong.
+
 ## Bắt đầu nhanh
 
 ```bash
-npm run new -- "Tiêu đề bài viết" --category ai --mdx
+npm run new -- "Tiêu đề bài viết" --category ai
 ```
 
-Lệnh trên tạo `src/content/posts/tieu-de-bai-viet/index.mdx` với frontmatter mẫu, `draft: true` và ngày hôm nay
+Lệnh trên tạo `src/content/posts/tieu-de-bai-viet/index.md` với frontmatter mẫu, `draft: true` và ngày hôm nay
 (giờ Việt Nam). Script **không bao giờ ghi đè** bài đã có.
 
 | Tuỳ chọn | Ý nghĩa |
 |---|---|
 | `--category`, `-c` | `ai` · `cong-nghe` · `doi-song` (bỏ trống thì script hỏi) |
 | `--tags`, `-t` | Thẻ, cách nhau bằng dấu phẩy: `--tags "Prompt, ChatGPT"` |
-| `--mdx` | Tạo `index.mdx` để dùng [thành phần MDX](#thành-phần-mdx). Bỏ đi thì tạo `index.md` |
+| `--mdx` | Tạo `index.mdx` thay vì `index.md` — chỉ cho bài đặc biệt (xem bên dưới) |
 | `--dry-run` | Chỉ in nội dung ra màn hình, không ghi file |
 
 Sau đó: `npm run dev` → mở `http://localhost:4321/bai-viet/tieu-de-bai-viet/` → viết → đổi `draft: false` → commit → push.
 
-> **`.md` hay `.mdx`?** Bài chỉ có chữ, ảnh, bảng, code → dùng `.md` (sửa được cả trong [CMS](#cms-admin-hay-vs-code)).
-> Cần Callout, sơ đồ, video… → dùng `.mdx`.
+> **`.md` hay `.mdx`?** Luôn dùng **`.md`**: callout, các bước, ưu/nhược điểm, biểu đồ, video có sẵn dưới dạng
+> [khối nội dung](#khối-nội-dung-callout-các-bước-biểu-đồ), ảnh có chú thích và sơ đồ SVG viết được bằng Markdown/HTML —
+> và bài sửa, ẩn, xoá được trong [`/viet-bai/`](#viết-bài-ngay-trên-web-trang-viet-bai). Chỉ chọn `.mdx` cho bài đặc biệt
+> cần component viết tay mà khối nội dung không làm được; bài đó chỉ xem được trong `/viet-bai/`, mọi thay đổi phải làm
+> trong mã nguồn hoặc trên GitHub.
 
 ---
 
@@ -111,7 +132,7 @@ trong thư mục đó.
 src/content/
 ├── posts/
 │   ├── rag-la-gi/
-│   │   ├── index.mdx            ← nội dung bài
+│   │   ├── index.md             ← nội dung bài
 │   │   ├── cover.webp           ← ảnh bìa (tuỳ chọn)
 │   │   └── rag-pipeline.svg     ← ảnh minh hoạ trong bài
 │   └── deep-work-giua-thoi-dai-thong-bao/
@@ -215,6 +236,17 @@ coverAlt: 'Chiếc chìa khoá có phần đầu là những vân tay đồng t�
 Ảnh tương đối (`./…`) được tối ưu tự động. Ảnh dùng chung cho nhiều bài đặt ở `public/images/` và gọi bằng
 `/images/ten-anh.png` (không được tối ưu — nên nén trước).
 
+**Ảnh có chú thích:** đặt chú thích trong ngoặc kép sau đường dẫn, ảnh nằm riêng một dòng:
+
+```md
+![Sơ đồ hai cột: chuẩn bị tài liệu và trả lời câu hỏi](./rag-pipeline.svg "Hai giai đoạn của RAG.")
+```
+
+Ảnh được dựng thành `<figure>` với chú thích căn giữa bên dưới (cũng hiện trong khung phóng to ảnh) — do
+`src/lib/rehype-figure.mjs`. Ô **Chú thích ảnh** của trang `/viet-bai/` ghi đúng vào chỗ này. Lưu ý: trình soạn của
+`/viet-bai/` không giữ phần `alt` của ảnh đứng riêng dòng (nó ghi tỉ lệ ảnh vào đó, ví dụ `![1.00](…)`); khi đó blog dùng
+chú thích làm `alt`. Vì vậy hãy viết chú thích sao cho người không nhìn thấy ảnh vẫn hiểu.
+
 ### Ảnh trong bài `.mdx`
 
 Dùng [`<Figure>`](#figure--ảnh-có-chú-thích) để có chú thích, nguồn ảnh, và tuỳ chọn tràn rộng.
@@ -288,6 +320,7 @@ Code trong dòng: `` `npm run dev` ``.
 ## Thành phần MDX
 
 Chỉ dùng được trong file **`.mdx`**, **không cần `import`** (đã đăng ký sẵn ở `src/components/mdx/index.ts`).
+Bài thường nên là `.md` — bảng tương ứng component ↔ khối nội dung ở mục [Khối nội dung](#khối-nội-dung-callout-các-bước-biểu-đồ).
 
 ### Callout — hộp chú thích
 
@@ -416,6 +449,25 @@ Nhấn <Kbd>Esc</Kbd> để đóng, <Kbd keys="Ctrl+Shift+P" /> để mở bản
   Sơ đồ nhiều chi tiết: `minWidth={560}` cho phép cuộn ngang trên màn hình hẹp. `wide` để tràn rộng trên desktop.
 - **Không để dòng trống bên trong `<svg>`** — MDX sẽ hiểu sai.
 
+**Trong bài `.md`** viết thẳng HTML mà component trên tạo ra (kiểu dáng ở `src/styles/diagram.css`, nạp cho mọi bài):
+
+```html
+<figure class="dg">
+<div class="dg-canvas" role="img" aria-label="Sơ đồ: một mũi tên đi từ hộp Câu hỏi sang hộp Mô hình." data-tts-skip data-pagefind-ignore style="--dg-max: 520px">
+<svg viewBox="0 0 460 120">
+<rect class="dg-box" x="10" y="32" width="130" height="56" rx="12" />
+<text class="dg-text" x="75" y="66" text-anchor="middle">Câu hỏi</text>
+</svg>
+</div>
+<figcaption>Tìm trước, viết sau.</figcaption>
+</figure>
+```
+
+- Không để **dòng trống** nào từ `<figure>` đến `</figure>` (Markdown sẽ cắt khối HTML ở đó).
+- `aria-label` thay cho `label`; `--dg-max`/`--dg-min` thay cho `maxWidth`/`minWidth`; `class="dg wide"` thay cho `wide`.
+- Trang `/viet-bai/` giữ nguyên khối HTML này khi sửa bài, nhưng hiện nó dưới dạng mã (không vẽ sơ đồ) trong trình soạn
+  và phần Xem trước — xem sơ đồ thật trên blog (`npm run dev`) hoặc sau khi đăng.
+
 ### Lưu ý khi viết MDX
 
 - Ghi chú ẩn: `{/* ghi chú */}` — **không** dùng `<!-- -->` (lỗi trong MDX).
@@ -520,7 +572,7 @@ Tác giả mặc định là `nhip-so` (đổi trong `SITE.defaultAuthor`, `src/
 | Việc | Nên dùng |
 |---|---|
 | Viết bài chữ + ảnh (`.md`), sửa lỗi chính tả, đổi `draft`, trên điện thoại | **CMS** (Sveltia) tại `/admin/` |
-| Bài có thành phần MDX (`.mdx`: Callout, Diagram, Steps…), khối code phức tạp | **VS Code** (hoặc trình soạn bất kỳ) |
+| Bài `.mdx` đặc biệt (component viết tay), sơ đồ SVG, khối code phức tạp | **VS Code** (hoặc trình soạn bất kỳ) |
 
 - CMS chỉ hiện và chỉ tạo bài **`.md`**; bài `.mdx` không xuất hiện trong danh sách — đó là chủ ý, để CMS không làm
   hỏng cú pháp component.
