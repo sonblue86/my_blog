@@ -20,38 +20,37 @@ Bài này giới thiệu 12 lệnh như vậy. Nhưng trước khi vào từng l
 
 Một thay đổi trong Git đi qua bốn khu vực, và mỗi lệnh cơ bản chỉ đơn giản là di chuyển thay đổi giữa các khu vực đó.
 
-<Diagram
-  label="Sơ đồ bốn khu vực của Git từ trên xuống: thư mục làm việc, vùng chuẩn bị, kho cục bộ, kho từ xa. Lệnh git add chuyển thay đổi từ thư mục làm việc sang vùng chuẩn bị, git commit chuyển vào kho cục bộ, git push đẩy lên kho từ xa. Lệnh git pull kéo thay đổi từ kho từ xa về máy."
-  caption="Bốn khu vực của Git. add → commit → push đưa thay đổi đi lên; pull kéo thay đổi của người khác về."
-  maxWidth={460}
->
-  <svg viewBox="0 0 440 418">
-    <rect class="dg-box" x="90" y="8" width="330" height="66" rx="14" />
-    <text class="dg-text dg-strong" x="112" y="38">Thư mục làm việc</text>
-    <text class="dg-muted" x="112" y="61">file bạn đang sửa</text>
-    <rect class="dg-box" x="90" y="120" width="330" height="66" rx="14" />
-    <text class="dg-text dg-strong" x="112" y="150">Vùng chuẩn bị</text>
-    <text class="dg-muted" x="112" y="173">staging area</text>
-    <rect class="dg-box" x="90" y="232" width="330" height="66" rx="14" />
-    <text class="dg-text dg-strong" x="112" y="262">Kho cục bộ</text>
-    <text class="dg-muted" x="112" y="285">lịch sử commit trên máy bạn</text>
-    <rect class="dg-accent" x="90" y="344" width="330" height="66" rx="14" />
-    <text class="dg-text dg-strong dg-text-accent" x="112" y="374">Kho từ xa</text>
-    <text class="dg-muted" x="112" y="397">GitHub, GitLab…</text>
-    <path class="dg-line-accent" d="M255 74 V110" />
-    <polygon class="dg-fill-accent" points="248,108 255,119 262,108" />
-    <text class="dg-text dg-mono dg-strong dg-text-accent" x="270" y="103">git add</text>
-    <path class="dg-line-accent" d="M255 186 V222" />
-    <polygon class="dg-fill-accent" points="248,220 255,231 262,220" />
-    <text class="dg-text dg-mono dg-strong dg-text-accent" x="270" y="215">git commit</text>
-    <path class="dg-line-accent" d="M255 298 V334" />
-    <polygon class="dg-fill-accent" points="248,332 255,343 262,332" />
-    <text class="dg-text dg-mono dg-strong dg-text-accent" x="270" y="327">git push</text>
-    <path class="dg-line dg-line-dash" d="M90 377 H44 V41 H78" />
-    <polygon class="dg-fill-line" points="76,34 88,41 76,48" />
-    <text class="dg-text dg-mono dg-strong" x="30" y="209" text-anchor="middle" transform="rotate(-90 30 209)">git pull</text>
-  </svg>
-</Diagram>
+<figure class="dg">
+<div class="dg-canvas" role="img" aria-label="Sơ đồ bốn khu vực của Git từ trên xuống: thư mục làm việc, vùng chuẩn bị, kho cục bộ, kho từ xa. Lệnh git add chuyển thay đổi từ thư mục làm việc sang vùng chuẩn bị, git commit chuyển vào kho cục bộ, git push đẩy lên kho từ xa. Lệnh git pull kéo thay đổi từ kho từ xa về máy." data-tts-skip data-pagefind-ignore style="--dg-max: 460px">
+<svg viewBox="0 0 440 418">
+<rect class="dg-box" x="90" y="8" width="330" height="66" rx="14"></rect>
+<text class="dg-text dg-strong" x="112" y="38">Thư mục làm việc</text>
+<text class="dg-muted" x="112" y="61">file bạn đang sửa</text>
+<rect class="dg-box" x="90" y="120" width="330" height="66" rx="14"></rect>
+<text class="dg-text dg-strong" x="112" y="150">Vùng chuẩn bị</text>
+<text class="dg-muted" x="112" y="173">staging area</text>
+<rect class="dg-box" x="90" y="232" width="330" height="66" rx="14"></rect>
+<text class="dg-text dg-strong" x="112" y="262">Kho cục bộ</text>
+<text class="dg-muted" x="112" y="285">lịch sử commit trên máy bạn</text>
+<rect class="dg-accent" x="90" y="344" width="330" height="66" rx="14"></rect>
+<text class="dg-text dg-strong dg-text-accent" x="112" y="374">Kho từ xa</text>
+<text class="dg-muted" x="112" y="397">GitHub, GitLab…</text>
+<path class="dg-line-accent" d="M255 74 V110"></path>
+<polygon class="dg-fill-accent" points="248,108 255,119 262,108"></polygon>
+<text class="dg-text dg-mono dg-strong dg-text-accent" x="270" y="103">git add</text>
+<path class="dg-line-accent" d="M255 186 V222"></path>
+<polygon class="dg-fill-accent" points="248,220 255,231 262,220"></polygon>
+<text class="dg-text dg-mono dg-strong dg-text-accent" x="270" y="215">git commit</text>
+<path class="dg-line-accent" d="M255 298 V334"></path>
+<polygon class="dg-fill-accent" points="248,332 255,343 262,332"></polygon>
+<text class="dg-text dg-mono dg-strong dg-text-accent" x="270" y="327">git push</text>
+<path class="dg-line dg-line-dash" d="M90 377 H44 V41 H78"></path>
+<polygon class="dg-fill-line" points="76,34 88,41 76,48"></polygon>
+<text class="dg-text dg-mono dg-strong" x="30" y="209" text-anchor="middle" transform="rotate(-90 30 209)">git pull</text>
+</svg>
+</div>
+<figcaption>Bốn khu vực của Git. add → commit → push đưa thay đổi đi lên; pull kéo thay đổi của người khác về.</figcaption>
+</figure>
 
 - **Thư mục làm việc:** các file bạn đang mở và chỉnh sửa.
 - **Vùng chuẩn bị (staging area):** nơi bạn gom những thay đổi muốn đưa vào lần lưu tiếp theo.
@@ -98,7 +97,7 @@ Xem lại chính xác từng dòng đã thêm, bớt trước khi lưu. Thói qu
 git log --oneline --graph -n 15
 ```
 
-Liệt kê các commit gần nhất. Tuỳ chọn `--oneline` gói mỗi commit trong một dòng, `--graph` vẽ các nhánh bằng ký tự. Khi danh sách dài, Git mở trình xem theo trang; nhấn <Kbd>q</Kbd> để thoát.
+Liệt kê các commit gần nhất. Tuỳ chọn `--oneline` gói mỗi commit trong một dòng, `--graph` vẽ các nhánh bằng ký tự. Khi danh sách dài, Git mở trình xem theo trang; nhấn <kbd>q</kbd> để thoát.
 
 ## Lưu thay đổi
 
@@ -119,9 +118,10 @@ git commit -m "Thêm bài viết về passkey"
 
 Mỗi commit là một ảnh chụp có tên, có tác giả, có thời gian. Lời nhắn nên trả lời câu hỏi "commit này làm gì?" — viết sao cho vài tháng sau đọc lại bạn vẫn hiểu.
 
-<Callout type="tip" title="Commit nhỏ, commit thường xuyên">
+```tip
+# Commit nhỏ, commit thường xuyên
 Một commit cho mỗi thay đổi có ý nghĩa tốt hơn nhiều so với một commit khổng lồ cuối ngày. Khi có lỗi, bạn sẽ biết chính xác thay đổi nào gây ra nó.
-</Callout>
+```
 
 ### 7. `git restore` — bỏ thay đổi chưa lưu
 
@@ -180,9 +180,10 @@ git push -u origin sua-loi-menu   # lần đầu đẩy một nhánh mới
 
 Gửi các commit trên máy bạn lên kho từ xa. Tuỳ chọn `-u` liên kết nhánh cục bộ với nhánh từ xa, để những lần sau chỉ cần gõ `git push`.
 
-<Callout type="danger" title="Hai lệnh cần đặc biệt cẩn thận">
+```danger
+# Hai lệnh cần đặc biệt cẩn thận
 `git reset --hard` xoá sạch thay đổi chưa commit, còn `git push --force` có thể ghi đè công việc của người khác trên kho từ xa. Đừng dùng chúng khi chưa hiểu rõ hậu quả — và nếu thật sự cần ghi đè, hãy ưu tiên `git push --force-with-lease`, phiên bản an toàn hơn.
-</Callout>
+```
 
 ## Một ngày làm việc điển hình
 
@@ -199,4 +200,4 @@ git push -u origin bai-viet-git      # đẩy lên, mở pull request
 
 ## Lời kết
 
-Đừng cố học thuộc mọi tuỳ chọn. Hãy nhớ bốn khu vực, gõ `git status` thật thường xuyên, và để Git tự gợi ý bước tiếp theo. Sau vài tuần, những lệnh này sẽ trở nên tự nhiên như <Kbd keys="Ctrl+S" /> — và bạn sẽ tự hỏi trước đây mình làm việc thế nào khi chưa có lịch sử để quay lại.
+Đừng cố học thuộc mọi tuỳ chọn. Hãy nhớ bốn khu vực, gõ `git status` thật thường xuyên, và để Git tự gợi ý bước tiếp theo. Sau vài tuần, những lệnh này sẽ trở nên tự nhiên như <kbd>Ctrl</kbd> + <kbd>S</kbd> — và bạn sẽ tự hỏi trước đây mình làm việc thế nào khi chưa có lịch sử để quay lại.
