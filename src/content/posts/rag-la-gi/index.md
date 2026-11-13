@@ -25,9 +25,7 @@ RAG là viết tắt của *Retrieval-Augmented Generation* — tạm dịch là
 
 Giống như một kỳ thi được mang tài liệu vào phòng: điểm cao hay thấp không chỉ phụ thuộc bạn viết giỏi, mà còn ở việc bạn có lật đúng trang hay không. Trong RAG, "lật đúng trang" là việc của hệ thống tìm kiếm; "viết bài" là việc của mô hình ngôn ngữ.
 
-![Sơ đồ quy trình RAG gồm hai cột. Cột chuẩn bị (làm một lần): Tài liệu, chia đoạn, tạo embedding, lưu vào kho vector. Cột mỗi khi có câu hỏi: câu hỏi, tìm đoạn liên quan trong kho vector, ghép prompt gồm câu hỏi và các đoạn tìm được, LLM trả lời kèm trích dẫn nguồn.](./rag-pipeline.svg)
-
-*Hai giai đoạn của RAG: chuẩn bị kho tài liệu một lần, sau đó mỗi câu hỏi đều đi qua bước tìm kiếm trước khi tới mô hình. Bấm vào ảnh để phóng to.*
+![Sơ đồ quy trình RAG gồm hai cột. Cột chuẩn bị (làm một lần): Tài liệu, chia đoạn, tạo embedding, lưu vào kho vector. Cột mỗi khi có câu hỏi: câu hỏi, tìm đoạn liên quan trong kho vector, ghép prompt gồm câu hỏi và các đoạn tìm được, LLM trả lời kèm trích dẫn nguồn.](./rag-pipeline.svg "Hai giai đoạn của RAG: chuẩn bị kho tài liệu một lần, sau đó mỗi câu hỏi đều đi qua bước tìm kiếm trước khi tới mô hình. Bấm vào ảnh để phóng to.")
 
 Quy trình gồm hai giai đoạn. Giai đoạn chuẩn bị chạy một lần (và chạy lại khi tài liệu thay đổi). Giai đoạn trả lời chạy mỗi khi người dùng đặt câu hỏi. Chúng ta đi qua từng bước.
 

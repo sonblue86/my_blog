@@ -6,6 +6,7 @@ import { unified } from '@astrojs/markdown-remark';
 import expressiveCode from 'astro-expressive-code';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeHeadingIds from './src/lib/rehype-heading-ids.mjs';
+import rehypeFigure from './src/lib/rehype-figure.mjs';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
 import sitemapTidy from './integrations/sitemap-tidy.mjs';
@@ -94,6 +95,8 @@ export default defineConfig({
         footnoteBackLabel: (/** @type {number} */ i) => `Quay lại đoạn tham chiếu ${i + 1}`,
       },
       rehypePlugins: [
+        // ![mô tả](./anh.png "chú thích") → <figure> + <figcaption> (also the studio's image format).
+        rehypeFigure,
         rehypeHeadingIds,
         [
           rehypeAutolinkHeadings,
