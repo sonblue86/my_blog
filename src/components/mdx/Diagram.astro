@@ -13,6 +13,9 @@
  * · dg-text, dg-muted, dg-small, dg-lg, dg-strong, dg-mono, dg-text-accent, dg-text-on (chữ) · dg-fill-accent, dg-fill-hot,
  * dg-fill-ok, dg-fill-line (tô đặc, ví dụ đầu mũi tên).
  * Không để dòng trống bên trong <svg> (MDX sẽ hiểu sai).
+ *
+ * CSS nằm ở src/styles/diagram.css (nạp cùng prose.css) để bài .md viết thẳng <figure class="dg"> cũng có
+ * kiểu y hệt — component này chỉ dựng khung HTML.
  */
 interface Props {
   /** Mô tả đầy đủ nội dung sơ đồ (đọc bởi trình đọc màn hình). */
@@ -37,126 +40,3 @@ const vars = [minWidth ? `--dg-min: ${minWidth}px` : '', maxWidth ? `--dg-max: $
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
-
-<style is:global>
-  .dg {
-    margin-block: 2em;
-  }
-  .dg-canvas {
-    padding: clamp(0.75rem, 3vw, 1.5rem);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--fg) 9%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
-      var(--bg-subtle);
-    overflow-x: auto;
-  }
-  .dg-canvas > svg {
-    display: block;
-    width: 100%;
-    min-width: var(--dg-min, 0);
-    max-width: var(--dg-max, 100%);
-    height: auto;
-    margin-inline: auto;
-    font-family: var(--font-sans);
-    overflow: visible;
-  }
-  .dg figcaption {
-    margin-top: 0.75em;
-    text-align: center;
-    font-family: var(--font-sans);
-    font-size: 0.85em;
-    line-height: 1.55;
-    color: var(--fg-subtle);
-    text-wrap: balance;
-  }
-
-  /* shapes */
-  .dg .dg-box {
-    fill: var(--bg-elevated);
-    stroke: var(--border-strong);
-    stroke-width: 1.5;
-  }
-  .dg .dg-soft {
-    fill: var(--bg-muted);
-    stroke: var(--border);
-    stroke-width: 1.5;
-  }
-  .dg .dg-accent {
-    fill: var(--accent-soft);
-    stroke: var(--accent);
-    stroke-width: 1.5;
-  }
-  .dg .dg-hot {
-    fill: color-mix(in oklab, var(--hot) 13%, var(--bg-elevated));
-    stroke: var(--hot);
-    stroke-width: 1.5;
-  }
-  .dg .dg-ok {
-    fill: color-mix(in oklab, var(--success) 12%, var(--bg-elevated));
-    stroke: var(--success);
-    stroke-width: 1.5;
-  }
-
-  /* lines */
-  .dg .dg-line {
-    fill: none;
-    stroke: var(--fg-subtle);
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .dg .dg-line-accent {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .dg .dg-line-dash {
-    stroke-dasharray: 5 6;
-  }
-
-  /* solid fills (arrow heads, dots, bars) */
-  .dg .dg-fill-accent {
-    fill: var(--accent);
-  }
-  .dg .dg-fill-hot {
-    fill: var(--hot);
-  }
-  .dg .dg-fill-ok {
-    fill: var(--success);
-  }
-  .dg .dg-fill-line {
-    fill: var(--fg-subtle);
-  }
-
-  /* text */
-  .dg .dg-text {
-    fill: var(--fg);
-    font-size: 18px;
-    font-weight: 500;
-  }
-  .dg .dg-muted {
-    fill: var(--fg-muted);
-    font-size: 15px;
-  }
-  .dg .dg-small {
-    font-size: 13px;
-  }
-  .dg .dg-lg {
-    font-size: 21px;
-  }
-  .dg .dg-strong {
-    font-weight: 700;
-  }
-  .dg .dg-text-accent {
-    fill: var(--accent);
-  }
-  .dg .dg-text-on {
-    fill: var(--accent-fg);
-  }
-  .dg .dg-mono {
-    font-family: var(--font-mono);
-  }
-</style>
