@@ -19,9 +19,9 @@ takeaways:
 
 Tin tốt là viết prompt hiệu quả không đòi hỏi mẹo bí truyền. Nó gần với kỹ năng giao việc hơn là kỹ năng lập trình. Dưới đây là 7 nguyên tắc mình dùng hằng ngày, kèm ví dụ trước và sau.
 
-<KeyPoint>
+```keypoint
 Hãy tưởng tượng bạn giao việc cho một đồng nghiệp rất giỏi nhưng **vừa vào làm hôm nay**: họ không biết dự án, không biết người đọc là ai, không biết bạn thích kiểu trình bày nào. Những gì bạn cần nói với họ chính là prompt.
-</KeyPoint>
+```
 
 ## 1. Nói rõ mục tiêu và người đọc
 
@@ -101,9 +101,10 @@ Giờ đến lượt:
 - Ba lô chống nước 20L →
 ```
 
-<Callout type="tip" title="Ví dụ nên đa dạng">
+```tip
+# Ví dụ nên đa dạng
 Nếu mọi ví dụ đều giống nhau về độ dài hay cấu trúc, mô hình sẽ bắt chước cả những điểm bạn không cố ý. Hãy chọn ví dụ khác nhau ở những chỗ được phép khác nhau.
-</Callout>
+```
 
 ## 6. Chia nhỏ việc phức tạp, cho phép mô hình "nghĩ"
 
@@ -111,14 +112,19 @@ Một prompt yêu cầu "phân tích thị trường, đề xuất chiến lư�
 
 Với bài toán cần lập luận — tính toán, so sánh phương án, gỡ lỗi — hãy đề nghị mô hình trình bày cách nghĩ trước khi kết luận, hoặc lập dàn ý trước khi viết. Vì mô hình viết từng token nối tiếp, phần lập luận viết ra trước sẽ trở thành bối cảnh cho phần kết luận phía sau.
 
-<Steps>
+```steps
+# Lập dàn ý.
+“Đề xuất dàn ý 5 mục cho bài viết này, mỗi mục một câu mô tả.”
 
-1. **Lập dàn ý.** "Đề xuất dàn ý 5 mục cho bài viết này, mỗi mục một câu mô tả."
-2. **Duyệt và sửa dàn ý.** Bạn gạch bỏ, thêm, đổi thứ tự — phần việc chỉ bạn làm được.
-3. **Viết từng phần.** "Viết mục 2 theo dàn ý đã chốt, khoảng 250 chữ."
-4. **Rà soát.** "Đọc lại toàn bài, chỉ ra chỗ lặp ý hoặc thiếu ví dụ."
+# Duyệt và sửa dàn ý.
+Bạn gạch bỏ, thêm, đổi thứ tự — phần việc chỉ bạn làm được.
 
-</Steps>
+# Viết từng phần.
+“Viết mục 2 theo dàn ý đã chốt, khoảng 250 chữ.”
+
+# Rà soát.
+“Đọc lại toàn bài, chỉ ra chỗ lặp ý hoặc thiếu ví dụ.”
+```
 
 ## 7. Nói rõ cách xử lý khi thiếu thông tin
 
