@@ -5,6 +5,7 @@ pubDate: 2026-11-03
 category: cong-nghe
 tags: ['Astro', 'Cloudflare', 'GitHub', 'Web tĩnh']
 featured: true
+draft: true
 summary: 'Blog bạn đang đọc là một trang tĩnh do Astro tạo ra, mã nguồn và bài viết nằm trên GitHub, được Cloudflare build và phân phối mỗi lần có commit mới. Bài này giải thích kiến trúc, từng bước dựng lại và những đánh đổi cần biết.'
 takeaways:
   - 'Trang tĩnh nhanh, rẻ và an toàn: không có máy chủ hay cơ sở dữ liệu nội dung nào phải vá lỗi.'
